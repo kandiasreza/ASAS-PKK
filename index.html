@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soal PKK (Produk Kreatif dan Kewirausahaan)</title>
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--ac:#2f5fd0;--bd:#dcdcd5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161618;--card:#212124;--tx:#ececea;--mut:#a0a09a;--ac:#7ea3ff;--bd:#37373b}}
+:root[data-theme="dark"]{--bg:#161618;--card:#212124;--tx:#ececea;--mut:#a0a09a;--ac:#7ea3ff;--bd:#37373b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:.2em 0}h2{margin-top:2em;font-size:1.25rem}
+.sub{color:var(--mut);margin:0 0 1em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q{font-weight:600;margin:0 0 8px}
+label{display:block;padding:6px 8px;border-radius:8px;cursor:pointer}
+label:hover{background:var(--bg)}
+textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px;padding:8px;background:var(--bg);color:var(--tx);font:inherit}
+#prog{color:var(--mut);margin-top:12px}
+#score{font-size:1.3rem;font-weight:700;margin:16px 0;padding:14px 16px;border:2px solid var(--ac);border-radius:12px;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Soal PKK (Produk Kreatif dan Kewirausahaan)</h1>
+<p class="sub">35 pilihan ganda + 5 esai &middot; Kewirausahaan, analisis usaha, pemasaran, dan keuangan dasar</p>
+<h2>Bagian A &ndash; Pilihan Ganda</h2>
+<div id="mc"></div>
+<div id="prog"></div>
+<div id="score"></div>
+<h2>Bagian B &ndash; Esai</h2>
+<div id="es"></div>
+</main>
+<script>
+// Format: [pertanyaan, jawaban benar, salah1, salah2, salah3] (opsi diacak otomatis)
+var MC=[
+['PKK adalah singkatan dari...','Produk Kreatif dan Kewirausahaan','Pengembangan Kreasi dan Keterampilan','Produksi Kerajinan dan Kerja','Praktik Kerja dan Kewirausahaan'],
+['Wirausahawan adalah orang yang...','Berani mengambil risiko untuk menciptakan dan mengelola usaha','Hanya bekerja pada perusahaan orang lain','Menunggu pekerjaan datang','Menghindari semua risiko'],
+['Ciri khas seorang wirausahawan adalah...','Kreatif, inovatif, dan berani mengambil risiko','Mudah menyerah','Bergantung pada orang lain','Takut mencoba hal baru'],
+['Kreativitas adalah...','Kemampuan menciptakan ide atau gagasan baru','Kemampuan menghafal','Kemampuan menyalin karya orang','Kebiasaan menunda pekerjaan'],
+['Inovasi adalah...','Pembaruan atau penerapan ide baru pada produk atau proses','Menjual produk yang sama persis','Menghentikan usaha','Meniru produk pesaing'],
+['Sumber ide bisnis yang baik biasanya berasal dari...','Pengamatan terhadap masalah dan kebutuhan di sekitar','Menebak secara acak','Menunggu perintah','Mengabaikan konsumen'],
+['Peluang usaha adalah...','Kesempatan yang dapat dimanfaatkan untuk memperoleh keuntungan','Kerugian yang pasti terjadi','Larangan membuka usaha','Utang usaha'],
+['SWOT adalah singkatan dari...','Strengths, Weaknesses, Opportunities, Threats','Sales, Work, Order, Trade','Strategy, Wealth, Output, Target','Service, Win, Offer, Team'],
+['Strengths dan Weaknesses termasuk faktor...','Internal','Eksternal','Pemerintah','Pesaing saja'],
+['Opportunities dan Threats termasuk faktor...','Eksternal','Internal','Modal','Keuntungan'],
+['Rencana bisnis (business plan) adalah...','Dokumen yang memuat rencana dan strategi menjalankan usaha','Daftar utang usaha','Struk belanja','Kartu nama'],
+['Unsur marketing mix 4P adalah...','Product, Price, Place, Promotion','Plan, Profit, People, Power','Pay, Print, Pack, Post','Product, Profit, Plan, Partner'],
+['Unsur Place dalam marketing mix berkaitan dengan...','Saluran distribusi dan lokasi penjualan','Harga produk','Bentuk kemasan','Iklan'],
+['Unsur Promotion dalam marketing mix adalah...','Kegiatan memperkenalkan dan mendorong penjualan produk','Penetapan harga','Pemilihan bahan baku','Pembukuan'],
+['Modal usaha adalah...','Dana atau aset yang dipakai untuk memulai dan menjalankan usaha','Keuntungan bersih','Pajak usaha','Gaji pelanggan'],
+['Contoh biaya tetap (fixed cost) adalah...','Sewa tempat usaha','Bahan baku','Kemasan per produk','Komisi per penjualan'],
+['Contoh biaya variabel adalah...','Bahan baku','Sewa gedung','Gaji tetap bulanan','Cicilan peralatan'],
+['Harga Pokok Produksi (HPP) adalah...','Total biaya yang dikeluarkan untuk menghasilkan produk','Harga jual ke konsumen','Keuntungan bersih','Pajak penjualan'],
+['Rumus laba usaha adalah...','Pendapatan - Total biaya','Pendapatan + Total biaya','Biaya - Pendapatan','Pendapatan x Biaya'],
+['Usaha mengalami rugi apabila...','Pendapatan lebih kecil dari total biaya','Pendapatan lebih besar dari total biaya','Pendapatan sama dengan nol keuntungan','Modal bertambah'],
+['Break Even Point (BEP) adalah kondisi ketika...','Pendapatan sama dengan total biaya (tidak untung dan tidak rugi)','Usaha mendapat untung besar','Usaha bangkrut','Harga jual turun'],
+['Harga jual Rp10.000/unit, biaya variabel Rp6.000/unit, biaya tetap Rp2.000.000. BEP dalam unit adalah...','500 unit','200 unit','333 unit','1.000 unit'],
+['Pendapatan Rp5.000.000 dan total biaya Rp3.500.000. Laba usahanya adalah...','Rp1.500.000','Rp8.500.000','Rp1.000.000','Rp2.500.000'],
+['Biaya bahan Rp300.000, tenaga kerja Rp100.000, overhead Rp50.000 untuk 50 unit. HPP per unit adalah...','Rp9.000','Rp8.000','Rp6.000','Rp10.000'],
+['HPP Rp9.000 dengan keuntungan 20% dari HPP. Harga jualnya adalah...','Rp10.800','Rp9.200','Rp11.000','Rp18.000'],
+['Branding adalah...','Proses membangun identitas dan citra produk di benak konsumen','Proses menghitung pajak','Proses membuat laporan','Proses menurunkan harga'],
+['Fungsi utama kemasan produk adalah...','Melindungi produk dan menarik minat konsumen','Menambah berat produk saja','Menyembunyikan harga','Menggantikan promosi sepenuhnya'],
+['Produk kreatif adalah...','Produk bernilai tambah yang lahir dari ide dan kreativitas','Produk tiruan tanpa perubahan','Produk bekas rusak','Produk tanpa kemasan'],
+['HKI adalah singkatan dari...','Hak Kekayaan Intelektual','Hak Kepemilikan Industri','Harga Kontrak Internasional','Hasil Kerja Individu'],
+['Nama atau logo yang menjadi tanda pembeda produk dilindungi oleh...','Merek','Paten','Hak tanggungan','Sertifikat tanah'],
+['NIB dalam perizinan usaha adalah singkatan dari...','Nomor Induk Berusaha','Nomor Izin Bank','Nama Induk Barang','Nota Izin Bisnis'],
+['Pemasaran digital dapat dilakukan melalui...','Media sosial dan marketplace','Hanya selebaran kertas','Hanya mulut ke mulut','Hanya pasar tradisional'],
+['Laporan laba rugi menunjukkan...','Pendapatan, biaya, dan laba atau rugi pada periode tertentu','Jumlah karyawan','Daftar pelanggan','Jadwal produksi'],
+['Sikap jujur dan disiplin penting bagi wirausahawan karena...','Membangun kepercayaan pelanggan dan kelancaran usaha','Membuat usaha lebih rumit','Menghindari pembukuan','Menambah biaya produksi']
+];
+var ES=[
+'Jelaskan pengertian wirausaha dan sebutkan lima sikap atau karakter yang harus dimiliki seorang wirausahawan beserta penjelasannya!',
+'Lakukan analisis SWOT untuk sebuah usaha minuman atau kuliner sederhana, lalu tuliskan strategi yang dapat diambil!',
+'Jelaskan unsur marketing mix 4P (Product, Price, Place, Promotion), lalu terapkan pada sebuah produk kreatif rancanganmu!',
+'Sebuah usaha memiliki biaya tetap Rp3.000.000, biaya variabel Rp5.000 per unit, dan harga jual Rp15.000 per unit. Hitung BEP dalam unit dan dalam rupiah, lalu jelaskan artinya!',
+'Susunlah rencana bisnis sederhana untuk sebuah produk kreatif yang memuat nama usaha, deskripsi produk, target pasar, strategi pemasaran, kebutuhan modal, dan perkiraan keuntungan!'
+];
+function sh(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var L='ABCD',mc=document.getElementById('mc'),es=document.getElementById('es'),prog=document.getElementById('prog'),done=false;
+MC.forEach(function(m,i){
+ var c=document.createElement('div');c.className='card';
+ var q=document.createElement('p');q.className='q';q.textContent=(i+1)+'. '+m[0];c.appendChild(q);
+ sh(m.slice(1).map(function(t,k){return{t:t,ok:k===0}})).forEach(function(o,k){
+  var l=document.createElement('label');l.dataset.ok=o.ok?'1':'0';
+  var r=document.createElement('input');r.type='radio';r.name='q'+i;
+  var s=document.createElement('span');s.textContent=' '+L[k]+'. '+o.t;
+  l.appendChild(r);l.appendChild(s);c.appendChild(l)});
+ mc.appendChild(c)});
+ES.forEach(function(e,i){
+ var c=document.createElement('div');c.className='card';
+ var q=document.createElement('p');q.className='q';q.textContent=(i+1)+'. '+e;
+ var t=document.createElement('textarea');t.placeholder='Tulis jawabanmu di sini...';
+ c.appendChild(q);c.appendChild(t);es.appendChild(c)});
+function upd(){
+ if(done)return;
+ var a=0;for(var i=0;i<MC.length;i++){if(mc.querySelector('input[name="q'+i+'"]:checked'))a++}
+ prog.textContent='Terjawab: '+a+' / '+MC.length+' (nilai muncul otomatis setelah semua soal pilihan ganda dijawab)';
+ if(a<MC.length)return;
+ done=true;var n=0;
+ mc.querySelectorAll('label').forEach(function(l){var x=l.querySelector('input');if(x.checked&&l.dataset.ok==='1')n++;x.disabled=true});
+ var s=document.getElementById('score');
+ s.textContent='Nilai pilihan ganda: '+Math.round(n/MC.length*100)+' ('+n+' dari '+MC.length+' benar). Esai dinilai secara terpisah.';
+ s.style.display='block';prog.style.display='none';s.scrollIntoView({behavior:'smooth',block:'center'})}
+mc.addEventListener('change',upd);upd();
+</script>
+</body>
+</html>
